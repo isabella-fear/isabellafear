@@ -30,6 +30,10 @@ export const viewport: Viewport = { themeColor: '#b0bd9e' }
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        <link rel="preload" as="font" type="font/woff2" href="/fonts/eb-garamond-latin-400-normal.woff2" crossOrigin="anonymous" />
+        <link rel="preload" as="font" type="font/woff2" href="/fonts/eb-garamond-latin-400-italic.woff2" crossOrigin="anonymous" />
+      </head>
       <body>
         <a className="skip-link" href="#content">Skip to content</a>
         <main id="content">{children}</main>

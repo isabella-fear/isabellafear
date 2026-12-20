@@ -5,14 +5,14 @@
   src: url('/fonts/eb-garamond-latin-400-normal.woff2') format('woff2');
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
+  font-display: block;
 }
 @font-face {
   font-family: 'EB Garamond';
   src: url('/fonts/eb-garamond-latin-400-italic.woff2') format('woff2');
   font-style: italic;
   font-weight: 400;
-  font-display: swap;
+  font-display: block;
 }
 
 :root {
@@ -37,18 +37,18 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
 .skip-link:focus { transform: translateY(0); }
 
 .coastal-home { position: relative; isolation: isolate; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; }
-/* Fine, tileable Perlin noise creates a consistent paper texture.
-   The overlay sits behind the live text and controls. */
+/* Natural Paper by Mihaela Hinayon, via Transparent Textures.
+   https://www.transparenttextures.com/natural-paper.html
+   CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
+   One continuous layer above the illustration and beneath the text. */
 .coastal-home::before {
   content: '';
   position: absolute;
   z-index: 1;
   inset: 0;
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-  opacity: .30;
-  mix-blend-mode: soft-light;
+  background: url('/textures/natural-paper.png') repeat left top;
+  opacity: .68;
 }
 .directory {
   position: relative;
@@ -63,23 +63,25 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
 }
 .directory > * { min-width: 0; }
 .intro h1 { font-size: clamp(32px, 3.1vw, 48px); line-height: 1.08; letter-spacing: -.015em; }
-.intro p { margin-top: 12px; max-width: 34ch; font-size: 18px; line-height: 1.45; color: var(--copy); font-style: italic; }
+.intro p { margin-top: 12px; max-width: 34ch; font-size: 18px; line-height: 1.45; color: var(--copy); font-style: normal; }
 .contact-links { display: flex; gap: 12px; align-items: center; margin-top: 13px; }
 .contact-links a { color: #405e44; display: grid; place-items: center; width: 34px; height: 34px; margin-left: -7px; border-radius: 4px; }
 .contact-links a:hover { color: var(--ink); background-color: #ffffff24; }
 .contact-icon { display: block; background: currentColor; width: 18px; height: 18px; mask-size: contain; mask-repeat: no-repeat; mask-position: center; }
 .linkedin-icon { mask-image: url('/icons/linkedin.svg'); }
 .email-icon { mask-image: url('/icons/envelope-fill.svg'); }
-.directory h2 { font-size: 15px; font-variant-caps: all-small-caps; letter-spacing: .14em; line-height: 1.25; margin-bottom: 13px; }
+.directory h2 { font-size: 15px; font-variant-caps: all-small-caps; letter-spacing: .14em; line-height: 1.25; padding-bottom: 9px; margin-bottom: 12px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%2010%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M1%205%20C21%205%2029%204.5%2044%203.5%20S69%202.1%2085%204.1%20S114%207.1%20132%205.8%20S151%203.2%20168%203.5%20S196%206.9%20213%205.6%20S239%202.1%20257%203.8%20S286%206.6%20319%204.6%22%20fill%3D%22none%22%20stroke%3D%22%2340533f%22%20stroke-opacity%3D%22.6%22%20stroke-width%3D%22.86%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") center bottom / 100% 9px no-repeat; }
+#experience-heading { background-size: 86% 9px; background-position: left bottom; }
 .directory-links, .experience-list { list-style: none; padding: 0; margin: 0; }
 .directory-links { display: grid; gap: 8px; font-size: 17px; }
 .directory-links a { text-decoration-color: transparent; }
 .directory-links a:hover, .directory-links a:focus-visible { text-decoration-color: currentColor; }
-.experience-list { display: grid; gap: 8px; }
+.experience-list { display: grid; gap: 14px; }
 .experience-organization { display: block; font-size: 18px; line-height: 1.15; overflow-wrap: break-word; }
-.experience-year { display: block; margin-top: 2px; font: 14px/1.15 var(--font-serif); font-variant-numeric: lining-nums tabular-nums; letter-spacing: .06em; color: var(--copy); }
+.experience-details { display: block; margin-top: 3px; font: 14px/1.15 var(--font-serif); font-variant-numeric: lining-nums tabular-nums; letter-spacing: .06em; color: var(--copy); }
+.experience-date { white-space: nowrap; }
 
-.coastal-art { display: block; width: 100%; margin-top: clamp(-145px, -8vw, -35px); pointer-events: none; }
+.coastal-art { display: block; z-index: 0; width: 100%; margin-top: clamp(-145px, -8vw, -35px); pointer-events: none; }
 .coastal-art img {
   display: block;
   width: 100%;
@@ -131,7 +133,7 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
   .intro p { font-size: 17px; margin-top: 12px; }
   .directory h2 { font-size: 15px; margin-bottom: 10px; }
   .directory-links { display: flex; flex-wrap: wrap; gap: 12px 24px; }
-  .experience-list { gap: 9px; }
+  .experience-list { gap: 14px; }
   .coastal-art { margin-top: -12px; }
   .coastal-art img { aspect-ratio: 710 / 887; }
 }

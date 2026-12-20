@@ -1,0 +1,6 @@
+Natural Paper
+Creator: Mihaela Hinayon
+Source: https://www.transparenttextures.com/natural-paper.html
+Originally from Subtle Patterns, transparent version by Transparent Textures.
+License: https://creativecommons.org/licenses/by/3.0/
+The original texture image is used with CSS opacity.

@@ -23,7 +23,7 @@ export default function Page() {
             {experience.map((entry) => (
               <li key={entry.organization}>
                 <span className="experience-organization">{entry.organization}</span>
-                <time className="experience-year" dateTime={entry.year}>{entry.year}</time>
+                <span className="experience-details">{entry.role}{' '}<span className="experience-date"><span aria-hidden="true">·</span>{' '}<time dateTime={entry.year}>{entry.year}</time></span></span>
               </li>
             ))}
           </ul>
