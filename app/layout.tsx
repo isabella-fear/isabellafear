@@ -1,9 +1,7 @@
 import './global.css'
 import type { Metadata, Viewport } from 'next'
-import { Navbar } from './components/nav'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
-import Footer from './components/footer'
 import { profile } from './content/profile'
 
 const socialImage = process.env.PAGES_EXPORT === '1' ? '/og.png' : '/og'
@@ -27,18 +25,14 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 }
 
-export const viewport: Viewport = { themeColor: '#3d5145' }
+export const viewport: Viewport = { themeColor: '#b2bfa4' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
         <a className="skip-link" href="#content">Skip to content</a>
-        <div className="site-shell">
-          <Navbar />
-          <main id="content">{children}</main>
-          <Footer />
-        </div>
+        <main id="content">{children}</main>
         {process.env.PAGES_EXPORT !== '1' && <Analytics />}
         {process.env.PAGES_EXPORT !== '1' && <SpeedInsights />}
       </body>
