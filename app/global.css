@@ -140,17 +140,17 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
 
 @media (min-width: 901px) {
   #experience {
-    padding-left: 28px;
+    padding-left: 40px;
   }
 
   #experience-heading {
     font-size: 13.5px;
-    background-size: 68% 8px;
+    background-size: 75% 8px;
     margin-bottom: 10px;
   }
 
   .experience-organization {
-    font-size: 16px;
+    font-size: 17px;
   }
 
   .experience-details {
