@@ -137,3 +137,27 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
   .coastal-art { margin-top: -12px; }
   .coastal-art img { aspect-ratio: 710 / 887; }
 }
+
+@media (min-width: 901px) {
+  #experience {
+    padding-left: 28px;
+  }
+
+  #experience-heading {
+    font-size: 13.5px;
+    background-size: 68% 8px;
+    margin-bottom: 10px;
+  }
+
+  .experience-organization {
+    font-size: 16px;
+  }
+
+  .experience-details {
+    font-size: 12.6px;
+  }
+
+  .experience-list {
+    gap: 12px;
+  }
+}
